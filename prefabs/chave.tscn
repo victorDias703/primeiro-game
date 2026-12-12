@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/chave.gd" id="1_s473i"]
+[ext_resource type="Texture2D" path="res://assets/misc/novos/chave.png" id="2_wbel4"]
+[ext_resource type="Texture2D" path="res://assets/misc/novos/luz.tres" id="3_q02li"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvyai"]
+radius = 8.0
+
+[node name="Chave" type="Area2D" unique_id=148590894 groups=["chaves"]]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_s473i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1475247756]
+texture = ExtResource("2_wbel4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1276626999]
+shape = SubResource("CircleShape2D_uvyai")
+
+[node name="Luz" type="PointLight2D" parent="." unique_id=886589942]
+color = Color(1, 0.85, 0.4, 1)
+energy = 0.8
+texture = ExtResource("3_q02li")
+texture_scale = 0.6
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

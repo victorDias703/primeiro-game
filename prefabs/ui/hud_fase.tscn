@@ -1,0 +1,274 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud_fase.gd" id="1_8m73t"]
+[ext_resource type="Texture2D" path="res://assets/misc/novos/chave.png" id="2_gy8ml"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vqc1h"]
+bg_color = Color(0.1, 0.05, 0.05, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uufif"]
+bg_color = Color(0.9, 0.2, 0.15, 1)
+
+[node name="Hud" type="CanvasLayer" unique_id=1929155687 groups=["hud"]]
+process_mode = 3
+layer = 10
+script = ExtResource("1_8m73t")
+
+[node name="Chaves" type="HBoxContainer" parent="." unique_id=1205275774]
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 8.0
+offset_bottom = 28.0
+theme_override_constants/separation = 3
+
+[node name="Icone" type="TextureRect" parent="Chaves" unique_id=41877521]
+layout_mode = 2
+texture = ExtResource("2_gy8ml")
+stretch_mode = 3
+
+[node name="LabelChaves" type="Label" parent="Chaves" unique_id=200443324]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+text = "0/0"
+
+[node name="Titulo" type="Label" parent="." unique_id=176961921]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 34.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="." unique_id=307881765]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 54.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="Mensagem" type="Label" parent="." unique_id=1213473966]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 128.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="NomeChefe" type="Label" parent="." unique_id=974640908]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 0.6, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+text = "GAMBÁ GIGANTE"
+horizontal_alignment = 1
+
+[node name="BarraChefe" type="ProgressBar" parent="." unique_id=286131336]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 6)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_top = 44.0
+offset_right = 60.0
+offset_bottom = 50.0
+theme_override_styles/background = SubResource("StyleBoxFlat_vqc1h")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uufif")
+show_percentage = false
+
+[node name="Pausa" type="ColorRect" parent="." unique_id=928452759]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.02, 0.1, 0.7)
+
+[node name="Coluna" type="VBoxContainer" parent="Pausa" unique_id=476182736]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Pausa/Coluna" unique_id=2023674761]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+text = "Pausado"
+horizontal_alignment = 1
+
+[node name="Continuar" type="Button" parent="Pausa/Coluna" unique_id=340656956]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Continuar"
+
+[node name="Reiniciar" type="Button" parent="Pausa/Coluna" unique_id=322950625]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Reiniciar fase"
+
+[node name="Seletor" type="Button" parent="Pausa/Coluna" unique_id=1554779477]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Seletor de fases"
+
+[node name="Final" type="ColorRect" parent="." unique_id=848527792]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.02, 0.1, 0.7)
+
+[node name="Coluna" type="VBoxContainer" parent="Final" unique_id=759696590]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="TituloFinal" type="Label" parent="Final/Coluna" unique_id=1241164537]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+text = "Fase concluída!"
+horizontal_alignment = 1
+
+[node name="InfoFinal" type="Label" parent="Final/Coluna" unique_id=328414998]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+
+[node name="Proxima" type="Button" parent="Final/Coluna" unique_id=973228053]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Próxima fase"
+
+[node name="SeletorFinal" type="Button" parent="Final/Coluna" unique_id=1668132787]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Seletor de fases"
+
+[node name="GameOver" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0, 0.02, 0.78)
+
+[node name="Coluna" type="VBoxContainer" parent="GameOver"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Titulo" type="Label" parent="GameOver/Coluna"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.3, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 5
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="InfoGameOver" type="Label" parent="GameOver/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 4
+text = "Você perdeu todas as vidas"
+horizontal_alignment = 1
+
+[node name="TentarNovamente" type="Button" parent="GameOver/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Tentar de novo"
+
+[node name="SeletorGameOver" type="Button" parent="GameOver/Coluna"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Seletor de fases"
+
+[node name="MenuPrincipal" type="Button" parent="GameOver/Coluna"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 10
+text = "Menu principal"
+
+[connection signal="pressed" from="Pausa/Coluna/Continuar" to="." method="_on_continuar_pressed"]
+[connection signal="pressed" from="Pausa/Coluna/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="Pausa/Coluna/Seletor" to="." method="_on_seletor_pressed"]
+[connection signal="pressed" from="Final/Coluna/Proxima" to="." method="_on_proxima_pressed"]
+[connection signal="pressed" from="Final/Coluna/SeletorFinal" to="." method="_on_seletor_pressed"]
+[connection signal="pressed" from="GameOver/Coluna/TentarNovamente" to="." method="_on_tentar_novamente_pressed"]
+[connection signal="pressed" from="GameOver/Coluna/SeletorGameOver" to="." method="_on_seletor_pressed"]
+[connection signal="pressed" from="GameOver/Coluna/MenuPrincipal" to="." method="_on_menu_principal_pressed"]

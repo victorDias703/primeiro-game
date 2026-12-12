@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/plataforma_cai.gd" id="1_a17oy"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/small-platform.png" id="2_hj37n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfnq1"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2glh"]
+size = Vector2(16, 4)
+
+[node name="PlataformaCai" type="AnimatableBody2D" unique_id=227438602]
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_a17oy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=699997768]
+texture = ExtResource("2_hj37n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=96477325]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_kfnq1")
+one_way_collision = true
+
+[node name="Sensor" type="Area2D" parent="." unique_id=866761119]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor" unique_id=1489874124]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_i2glh")
+
+[connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]

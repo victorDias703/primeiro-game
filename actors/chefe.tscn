@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/chefe.gd" id="1_hy3x4"]
+[ext_resource type="Texture2D" path="res://assets/characters/opossum/opossum-hurt.png" id="2_0npc0"]
+[ext_resource type="Texture2D" path="res://assets/characters/opossum/spritesheet.png" id="3_yreph"]
+[ext_resource type="PackedScene" path="res://prefabs/hit_box.tscn" id="4_b58s6"]
+[ext_resource type="Script" path="res://scripts/combate/hit_box.gd" id="5_t5dow"]
+[ext_resource type="PackedScene" path="res://prefabs/hurt_box.tscn" id="6_2flqo"]
+[ext_resource type="Script" path="res://scripts/combate/hurt_box.gd" id="7_sh8i4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ul82h"]
+size = Vector2(48, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rluyb"]
+atlas = ExtResource("3_yreph")
+region = Rect2(0, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nl88"]
+atlas = ExtResource("3_yreph")
+region = Rect2(36, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6aug"]
+atlas = ExtResource("3_yreph")
+region = Rect2(72, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vngho"]
+atlas = ExtResource("3_yreph")
+region = Rect2(108, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drhde"]
+atlas = ExtResource("3_yreph")
+region = Rect2(144, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbfyy"]
+atlas = ExtResource("3_yreph")
+region = Rect2(180, 0, 36, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l6pba"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0npc0")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rluyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nl88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6aug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vngho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drhde")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbfyy")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1qcqd"]
+size = Vector2(56, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ycbg"]
+size = Vector2(48, 12)
+
+[node name="Chefe" type="CharacterBody2D" unique_id=847920693 groups=["chefe", "inimigos"]]
+modulate = Color(1, 0.75, 0.75, 1)
+collision_layer = 4
+script = ExtResource("1_hy3x4")
+speed = 60.0
+max_health = 8
+sonda_abismo = Vector2(28, 44)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=792189936]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_ul82h")
+
+[node name="Anim" type="AnimatedSprite2D" parent="." unique_id=1136222140]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_l6pba")
+animation = &"hurt"
+autoplay = "move"
+
+[node name="HitBox" type="Area2D" parent="." unique_id=397854952 instance=ExtResource("4_b58s6")]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("5_t5dow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2109882687]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_1qcqd")
+debug_color = Color(0.32941177, 0.6156863, 0.29411766, 0.41960785)
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=639539518 instance=ExtResource("6_2flqo")]
+collision_layer = 32
+collision_mask = 16
+script = ExtResource("7_sh8i4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1862033341]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_6ycbg")
+debug_color = Color(0.99215686, 0.09411765, 0, 0.41960785)

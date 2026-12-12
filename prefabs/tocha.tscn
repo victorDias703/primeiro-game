@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/world/tiles/terrain.png" id="1_td81f"]
+[ext_resource type="Texture2D" path="res://assets/misc/novos/luz.tres" id="2_by8mr"]
+
+[sub_resource type="Animation" id="Animation_kq8q1"]
+length = 0.35
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Luz:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.05, 0.75, 1.05]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a4hom"]
+_data = {
+&"tremer": SubResource("Animation_kq8q1")
+}
+
+[node name="Tocha" type="Sprite2D" unique_id=741338049]
+texture = ExtResource("1_td81f")
+region_enabled = true
+region_rect = Rect2(272, 320, 16, 16)
+
+[node name="Luz" type="PointLight2D" parent="." unique_id=1076854603]
+color = Color(1, 0.65, 0.3, 1)
+texture = ExtResource("2_by8mr")
+texture_scale = 1.8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1145265056]
+libraries/ = SubResource("AnimationLibrary_a4hom")
+autoplay = &"tremer"

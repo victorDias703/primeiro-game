@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/personagens/eagle.gd" id="1_0028w"]
+[ext_resource type="Texture2D" path="res://assets/misc/sunnyland_FX/Sprites/enemy-death/enemy-death-1.png" id="2_prbi5"]
+[ext_resource type="Texture2D" path="res://assets/misc/sunnyland_FX/Sprites/enemy-death/enemy-death-2.png" id="3_k5aen"]
+[ext_resource type="Texture2D" path="res://assets/misc/sunnyland_FX/Sprites/enemy-death/enemy-death-3.png" id="4_2vvi7"]
+[ext_resource type="Texture2D" path="res://assets/misc/sunnyland_FX/Sprites/enemy-death/enemy-death-4.png" id="5_cksdb"]
+[ext_resource type="Texture2D" path="res://assets/misc/sunnyland_FX/Sprites/enemy-death/enemy-death-5.png" id="6_vowq6"]
+[ext_resource type="Texture2D" path="res://assets/misc/sunnyland_FX/Sprites/enemy-death/enemy-death-6.png" id="7_rfxjh"]
+[ext_resource type="Texture2D" path="res://assets/characters/eagle/Sprites/attack/eagle-attack-1.png" id="8_o1wsy"]
+[ext_resource type="Texture2D" path="res://assets/characters/eagle/Sprites/attack/eagle-attack-2.png" id="9_j3fhc"]
+[ext_resource type="Texture2D" path="res://assets/characters/eagle/Sprites/attack/eagle-attack-3.png" id="10_y7ela"]
+[ext_resource type="Texture2D" path="res://assets/characters/eagle/Sprites/attack/eagle-attack-4.png" id="11_w64lb"]
+[ext_resource type="PackedScene" path="res://prefabs/hit_box.tscn" id="12_yney5"]
+[ext_resource type="Script" path="res://scripts/combate/hit_box.gd" id="13_tj5xt"]
+[ext_resource type="PackedScene" path="res://prefabs/hurt_box.tscn" id="14_cvbxd"]
+[ext_resource type="Script" path="res://scripts/combate/hurt_box.gd" id="15_36rvs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s66mg"]
+radius = 8.4
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eagle"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_prbi5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k5aen")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2vvi7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cksdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vowq6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rfxjh")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_o1wsy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_j3fhc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_y7ela")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w64lb")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xe16"]
+size = Vector2(19.6, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7kr1n"]
+size = Vector2(15.4, 5.6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q8bb7"]
+radius = 44.8
+
+[node name="Morcego" type="CharacterBody2D" unique_id=134214804 groups=["inimigos"]]
+modulate = Color(0.75, 0.55, 1, 1)
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_0028w")
+movement_pattern = 2
+speed = 45.0
+patrol_distance = 48.0
+wave_frequency = 4.0
+wave_amplitude = 10.0
+can_dive = false
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1529761562]
+position = Vector2(0, 1.4)
+shape = SubResource("CircleShape2D_s66mg")
+
+[node name="Anim" type="AnimatedSprite2D" parent="." unique_id=1300156383]
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_eagle")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="HitBox" type="Area2D" parent="." unique_id=749757464 instance=ExtResource("12_yney5")]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("13_tj5xt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2062275683]
+position = Vector2(0, 2.8)
+shape = SubResource("RectangleShape2D_6xe16")
+debug_color = Color(0.329412, 0.615686, 0.294118, 0.419608)
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=803116335 instance=ExtResource("14_cvbxd")]
+collision_layer = 32
+collision_mask = 16
+script = ExtResource("15_36rvs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1818267159]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_7kr1n")
+debug_color = Color(0.992157, 0.0941176, 0, 0.419608)
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=1299623285]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=48200244]
+position = Vector2(0, 28)
+shape = SubResource("CircleShape2D_q8bb7")
+debug_color = Color(0.686275, 0.498039, 0, 0.156863)

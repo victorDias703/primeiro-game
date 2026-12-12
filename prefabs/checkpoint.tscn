@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/checkpoint.gd" id="1_jmy7n"]
+[ext_resource type="Texture2D" path="res://assets/misc/novos/bandeira.png" id="2_els25"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5h7x"]
+size = Vector2(16, 32)
+
+[node name="Checkpoint" type="Area2D" unique_id=1431446444 groups=["checkpoints"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_jmy7n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=679001629]
+texture = ExtResource("2_els25")
+offset = Vector2(4, -12)
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=312214606]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_t5h7x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
